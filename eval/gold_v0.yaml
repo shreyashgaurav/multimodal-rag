@@ -1,0 +1,207 @@
+# Gold set v0: questions and answers written by reading the documents,
+# never by asking the system. Pages are 1-based, as in citations.
+
+version: v0
+corpus_version: v0   # must match corpus/manifest.yaml
+
+questions:
+  - id: q01
+    question: "What was NVIDIA's total revenue for the quarter ended July 26, 2026?"
+    category: table
+    expected:
+      value: 96221
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 3}
+      - {doc: nvda-10q-fy27q2, page: 22}
+      - {doc: nvda-10q-fy27q2, page: 23}
+      - {doc: nvda-10q-fy27q2, page: 24}
+      - {doc: nvda-10q-fy27q2, page: 27}
+      - {doc: nvda-10q-fy27q2, page: 28}
+      - {doc: nvda-deck-fy27q2, page: 3}
+      - {doc: nvda-deck-fy27q2, page: 9}
+      - {doc: nvda-deck-fy27q2, page: 10}
+
+
+  - id: q02
+    question: "What was NVIDIA's gross profit for the first half of fiscal 2027?"
+    category: table
+    expected:
+      value: 133299
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 3}
+
+  - id: q03
+    question: "What was NVIDIA's basic earnings per share for the first half of fiscal 2027?"
+    category: table
+    expected:
+      value: 4.87
+      unit: per_share
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 3}
+      - {doc: nvda-10q-fy27q2, page: 10}
+
+  - id: q04
+    question: "How much long-term debt did NVIDIA have at the end of Q2 fiscal 2027?"
+    category: table
+    expected:
+      value: 32366
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 5}
+      - {doc: nvda-10q-fy27q2, page: 17}
+      - {doc: nvda-10q-fy27q2, page: 32}
+
+  - id: q05
+    question: "How much did NVIDIA raise by issuing senior unsecured notes in June 2026?"
+    category: text
+    expected:
+      value: 25000 #$25.0 billion, converted to millions
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 17}
+      - {doc: nvda-10q-fy27q2, page: 32}
+  
+  - id: q06
+    question: "What were NVIDIA's total GAAP operating expenses for the first half of fiscal 2026?"
+    category: table
+    expected:
+      value: 10443
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 3}
+      - {doc: nvda-10q-fy27q2, page: 30}
+
+  - id: q07
+    question: "In Q2 fiscal 2027, by what percentage did NVIDIA's compute infrastructure costs within R&D increase?"
+    category: text
+    expected:
+      value: 127
+      unit: percent
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 30}
+
+  - id: q08
+    question: "What was revenue for NVIDIA's Compute & Networking segment in Q2 fiscal 2027?"
+    category: table
+    expected:
+      value: 88299
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 22}
+      - {doc: nvda-10q-fy27q2, page: 28}
+  - id: q09
+    question: "By how much did NVIDIA's long-term debt increase during the first half of fiscal 2027?"
+    category: multi_step
+    expected:
+      value: 24897          # 32,366 (Jul 26, 2026) - 7,469 (Jan 25, 2026)
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 5}
+      - {doc: nvda-10q-fy27q2, page: 17}
+    note: "Not stated in the documents; requires both balance-sheet dates."
+
+  - id: q10
+    question: "What tariff applies when H200s shipped under NVIDIA's new licensing program are imported into the United States?"
+    category: text
+    expected:
+      value: 25
+      unit: percent
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 27}
+      - {doc: nvda-10q-fy27q2, page: 37}
+
+  - id: q11
+    question: "How much revenue did NVIDIA earn from Hyperscale customers in Q2 fiscal 2027?"
+    category: chart
+    expected:
+      value: 48710 #10-Q exact; the deck shows $48.7B
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-deck-fy27q2, page: 4}
+      - {doc: nvda-10q-fy27q2, page: 24}
+      - {doc: nvda-10q-fy27q2, page: 27}
+
+  - id: q12
+    question: "What was NVIDIA's free cash flow in Q2 fiscal 2027?"
+    category: chart
+    expected:
+      value: 21341 #deck p16 exact; the chart shows $21.3B
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-deck-fy27q2, page: 8}
+      - {doc: nvda-deck-fy27q2, page: 16}
+    note: "Non-GAAP measure; not in the 10-Q."
+
+  - id: q13
+    question: "How much cash did NVIDIA return to shareholders in Q2 fiscal 2027?"
+    category: chart
+    expected:
+      value: 26000 # $26.0B on slide 8; slide 3 says ~$26B
+      unit: usd_millions
+    gold_pages:
+      - {doc: nvda-deck-fy27q2, page: 3}
+      - {doc: nvda-deck-fy27q2, page: 8}
+    note: "Total not stated in the 10-Q; it reports buybacks and dividends separately."
+
+  - id: q14
+    question: "What was NVIDIA's GAAP gross margin in Q2 fiscal 2026?"
+    category: chart
+    expected:
+      value: 72.4
+      unit: percent
+    gold_pages:
+      - {doc: nvda-deck-fy27q2, page: 5}
+      - {doc: nvda-deck-fy27q2, page: 9}
+      - {doc: nvda-deck-fy27q2, page: 14}
+      - {doc: nvda-10q-fy27q2, page: 30}
+      - {doc: nvda-10q-fy27q2, page: 27}
+
+  - id: q15
+    question: "What was the operating margin of NVIDIA's Graphics segment in Q2 fiscal 2027, to one decimal place?"
+    category: multi_step
+    expected:
+      value: 49.2 #3,899 / 7,922(p22)
+      unit: percent
+    gold_pages:
+      - {doc: nvda-10q-fy27q2, page: 22}
+
+  - id: q16
+    question: "What percentage of its Q2 fiscal 2027 revenue did NVIDIA convert into free cash flow, to one decimal place?"
+    category: multi_step
+    expected:
+      value: 22.2 #21,341(deck p16) / 96,221 revenue
+      unit: percent
+    gold_pages:
+      - {doc: nvda-deck-fy27q2, page: 8}
+      - {doc: nvda-deck-fy27q2, page: 16}
+    note: "FCF is deck-only; revenue is on many pages."
+
+  - id: q17
+    question: "What revenue does NVIDIA forecast for fiscal 2030?"
+    category: unanswerable
+    expected: null
+    gold_pages: []
+    note: "No long-range forecast in either document."
+
+  - id: q18
+    question: "What was AMD's revenue in its second quarter of 2026?"
+    category: unanswerable
+    expected: null
+    gold_pages: []
+    note: "Another company; not in the NVIDIA documents."
+
+  - id: q19
+    question: "What was NVIDIA's actual revenue for Q3 fiscal 2027?"
+    category: unanswerable
+    expected: null
+    gold_pages: []
+    note: "Documents cover Q2; any Q3 figure is an outlook, not an actual."
+
+  - id: q20
+    question: "What was NVIDIA's non-GAAP gross margin for the first half of fiscal 2027?"
+    category: unanswerable
+    expected: null
+    gold_pages: []
+    note: "Deck gives quarterly non-GAAP only; 10-Q gives six-month GAAP only."
